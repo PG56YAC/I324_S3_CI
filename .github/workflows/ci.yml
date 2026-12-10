@@ -3,7 +3,7 @@ on:
   push:
 
 jobs:
-  installation:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
@@ -28,5 +28,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+      - name: Installer les dépendances
+        run: npm ci
       - name: Lancer les tests unitaires
         run: npm test
