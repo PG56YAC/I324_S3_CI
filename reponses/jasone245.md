@@ -2,7 +2,7 @@
 
 q1: nettoyage
 q2: Lancer le linter
-q3: 3
+q3: 2
 q4:
 q5:
 q6:
