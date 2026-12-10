@@ -32,3 +32,24 @@ jobs:
         run: npm ci
       - name: Lancer les tests unitaires
         run: npm test
+
+  paquet:
+    runs-on: ubuntu-latest
+    needs: [lint, tests]
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Fabriquer le paquet
+        run: npm pack
+      - name: Publier le paquet en artefact
+        uses: actions/upload-artifact@v7
+        with:
+          name: paquet
+          path: "*.tgz"
