@@ -39,6 +39,12 @@ jobs:
         run: npm ci
       - name: Lancer les tests unitaires
         run: npm test
+      - name: Publier le rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: couverture-node-${{ matrix.node-version }}
+          path: coverage/
 
   paquet:
     runs-on: ubuntu-latest
