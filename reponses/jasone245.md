@@ -8,4 +8,4 @@ q5: tests
 q6: Lancer les tests unitaires
 q7: accepte un nom de 50 caractères
 q8: src/validation.js
-q9: Cache mode: write
+q9: Found in cache @ /opt/hostedtoolcache/node/26.14.0/x64
