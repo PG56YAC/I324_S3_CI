@@ -9,3 +9,5 @@ q6: Lancer les tests unitaires
 q7: accepte un nom de 50 caractères
 q8: src/validation.js
 q9: q9: Cache restored from key: node-cache-Linux-x64-npm-2f222f0ef96b95c71affba0b6e16006596ac114af5ff63f6af46026c084f47e6
+
+<!-- Modification avec un commentaire pour le test du workflow CI -->
