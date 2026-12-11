@@ -22,7 +22,14 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/.github/"
-    ]
+    ],
+    "collectCoverage": true,
+    "coverageThreshold": {
+      "./src/routes/": {
+        "lines": 100,
+        "branches": 100
+      }
+    }
   },
   "dependencies": {
     "express": "^5.3.0",
