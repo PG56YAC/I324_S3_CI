@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [ 24, 26 ]
+        node-version: [24, 26]
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v7
@@ -38,7 +38,8 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
       - name: Lancer les tests unitaires
-        run: npm test
+        shell: bash
+        run: npm test | tee resultat-tests.txt
       - name: Publier le rapport de couverture
         if: always()
         uses: actions/upload-artifact@v7
@@ -50,7 +51,7 @@ jobs:
         run: |
           echo "## Couverture avec Node.js ${{ matrix.node-version }}" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
-          cat coverage/resume.txt >> $GITHUB_STEP_SUMMARY
+          cat resultat-tests.txt >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
   paquet:
