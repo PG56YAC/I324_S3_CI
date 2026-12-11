@@ -41,10 +41,11 @@ jobs:
         run: npm test
       - name: Publier le rapport de couverture
         if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: couverture-node-${{ matrix.node-version }}
-          path: coverage/
+        run: |
+          echo "## Couverture avec Node.js ${{ matrix.node-version }}" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          cat coverage/resume.txt >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
 
   paquet:
     runs-on: ubuntu-latest
