@@ -1,4 +1,5 @@
 # Réponses de jasone245
+[![CI](https://github.com/PG56YAC/I324_S3_CI/actions/workflows/ci.yml/badge.svg?branch=ci/jasone245)](https://github.com/PG56YAC/I324_S3_CI/actions/workflows/ci.yml?query=branch%3Aci%2Fjasone245)
 
 q1: nettoyage
 q2: Lancer le linter
